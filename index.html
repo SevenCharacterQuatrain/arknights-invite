@@ -9,24 +9,24 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   :root {
-    --red: #c0392b;
-    --red-deep: #8e2418;
-    --gold: #e8b95c;
-    --gold-light: #f6d98a;
-    --cream: #fff8ec;
-    --ink: #2c2620;
-    --muted: #9a8371;
-    --green: #5a8a5f;
-    --gray: #9a8371;
+    --gold: #c8a15a;
+    --gold-light: #e8cd8f;
+    --teal: #4fb3a3;
+    --card: #21252b;
+    --card-2: #1a1e23;
+    --ink: #eae7df;
+    --muted: #98a0a6;
+    --line: rgba(200,161,90,.35);
+    --no: #8a9096;
   }
 
   html, body { min-height: 100%; }
   body {
     font-family: "Noto Serif SC", "Songti SC", serif;
     background:
-      radial-gradient(circle at 15% 12%, rgba(232,185,92,.16), transparent 40%),
-      radial-gradient(circle at 88% 85%, rgba(192,57,43,.22), transparent 45%),
-      linear-gradient(165deg, #16130f 0%, #2b1a14 45%, #16130f 100%);
+      radial-gradient(circle at 15% 10%, rgba(79,179,163,.14), transparent 42%),
+      radial-gradient(circle at 88% 88%, rgba(200,161,90,.16), transparent 45%),
+      linear-gradient(165deg, #121417 0%, #1c2126 48%, #121417 100%);
     min-height: 100vh;
     display: flex;
     align-items: flex-start;
@@ -43,8 +43,8 @@
 
   .invite {
     position: relative; width: 100%; max-width: 430px;
-    background: var(--cream); border-radius: 26px;
-    box-shadow: 0 30px 70px rgba(0,0,0,.5), inset 0 0 0 1px rgba(232,185,92,.4);
+    background: var(--card); border-radius: 22px;
+    box-shadow: 0 30px 70px rgba(0,0,0,.55), inset 0 0 0 1px var(--line);
     overflow: hidden; animation: rise .7s ease both; z-index: 2;
   }
   @keyframes rise {
@@ -54,76 +54,77 @@
 
   .top-band {
     background:
-      radial-gradient(circle at 50% 0%, rgba(246,217,138,.25), transparent 60%),
-      linear-gradient(160deg, var(--red) 0%, var(--red-deep) 100%);
-    color: #fff; text-align: center;
+      radial-gradient(circle at 50% 0%, rgba(232,205,143,.18), transparent 60%),
+      linear-gradient(160deg, #23282e 0%, #15181c 100%);
+    color: var(--ink); text-align: center;
     padding: 34px 24px 28px; position: relative; overflow: hidden;
+    border-bottom: 1px solid var(--line);
   }
-  .top-band::before { content: "🎮"; position: absolute; top: 18px; left: 22px; font-size: 22px; opacity: .8; }
-  .top-band::after  { content: "🛡️"; position: absolute; top: 18px; right: 22px; font-size: 22px; opacity: .8; }
+  .top-band::before { content: "🛡️"; position: absolute; top: 18px; left: 22px; font-size: 22px; opacity: .75; }
+  .top-band::after  { content: "🎯"; position: absolute; top: 18px; right: 22px; font-size: 22px; opacity: .75; }
 
   .seal {
     display: inline-flex; align-items: center; justify-content: center;
-    width: 62px; height: 62px; border: 2px solid rgba(255,255,255,.75);
+    width: 62px; height: 62px; border: 2px solid rgba(200,161,90,.7);
     border-radius: 50%; font-size: 30px; margin-bottom: 12px;
-    background: rgba(255,255,255,.12);
+    background: rgba(200,161,90,.1);
   }
-  .kicker { font-family: "Noto Sans SC", sans-serif; letter-spacing: .4em; font-size: 12px; opacity: .9; margin-bottom: 8px; }
-  .title { font-size: 28px; font-weight: 900; letter-spacing: .16em; text-shadow: 0 2px 10px rgba(0,0,0,.2); }
-  .subtitle { margin-top: 10px; font-family: "Noto Sans SC", sans-serif; font-size: 13px; letter-spacing: .14em; opacity: .92; }
+  .kicker { font-family: "Noto Sans SC", sans-serif; letter-spacing: .4em; font-size: 12px; color: var(--teal); margin-bottom: 8px; }
+  .title { font-size: 28px; font-weight: 900; letter-spacing: .18em; text-shadow: 0 2px 10px rgba(0,0,0,.35); }
+  .subtitle { margin-top: 10px; font-family: "Noto Sans SC", sans-serif; font-size: 13px; letter-spacing: .14em; color: var(--gold-light); }
 
   .body {
     padding: 30px 26px 24px;
-    background: repeating-linear-gradient(0deg, transparent, transparent 34px, rgba(232,185,92,.08) 35px), var(--cream);
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 34px, rgba(200,161,90,.06) 35px),
+      var(--card-2);
   }
 
-  .greeting { text-align: center; font-size: 17px; font-weight: 700; color: var(--red); margin-bottom: 18px; letter-spacing: .12em; }
-  .lines { display: flex; flex-direction: column; gap: 10px; margin-bottom: 22px; }
+  .lines { display: flex; flex-direction: column; gap: 12px; margin-bottom: 22px; }
   .line { font-size: 15.5px; line-height: 1.8; text-align: center; }
-  .line .hl { color: var(--red); font-weight: 700; }
+  .line .hl { color: var(--gold-light); font-weight: 700; }
 
-  .info { margin-top: 6px; border-top: 1px dashed rgba(232,185,92,.55); padding-top: 20px; display: flex; flex-direction: column; gap: 16px; }
+  .info { margin-top: 6px; border-top: 1px dashed var(--line); padding-top: 20px; display: flex; flex-direction: column; gap: 16px; }
   .info-row { display: flex; align-items: flex-start; gap: 14px; }
-  .info-icon { flex: 0 0 42px; height: 42px; border-radius: 12px; background: #fbeed3; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+  .info-icon { flex: 0 0 42px; height: 42px; border-radius: 12px; background: rgba(200,161,90,.12); display: flex; align-items: center; justify-content: center; font-size: 20px; }
   .info-label { font-family: "Noto Sans SC", sans-serif; font-size: 12px; color: var(--muted); letter-spacing: .2em; margin-bottom: 4px; }
-  .info-value { font-size: 16px; font-weight: 600; line-height: 1.5; }
+  .info-value { font-size: 16px; font-weight: 600; line-height: 1.5; color: var(--ink); }
 
   .roster { margin-top: 26px; }
   .roster-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-  .roster-title { font-size: 16px; font-weight: 700; color: var(--red); letter-spacing: .15em; }
+  .roster-title { font-size: 16px; font-weight: 700; color: var(--gold-light); letter-spacing: .15em; }
   .roster-count { font-family: "Noto Sans SC", sans-serif; font-size: 13px; color: var(--muted); }
 
-  .guest-list { display: flex; flex-direction: column; gap: 10px; }
   .guest {
     display: flex; align-items: center; gap: 12px;
-    border: 1.5px solid rgba(232,185,92,.4); border-radius: 16px;
-    padding: 12px 14px; background: #fff; transition: all .25s ease;
+    border: 1.5px solid var(--line); border-radius: 16px;
+    padding: 14px 16px; background: var(--card); transition: all .25s ease;
   }
-  .guest.yes { border-color: var(--gold); background: linear-gradient(160deg, #fff6e2, #fdeecb); box-shadow: 0 6px 16px rgba(232,185,92,.25); }
-  .guest.no  { border-color: #d8c9bd; background: #f4f0ec; }
+  .guest.yes { border-color: var(--gold); background: linear-gradient(160deg, rgba(200,161,90,.16), rgba(79,179,163,.1)); box-shadow: 0 6px 16px rgba(0,0,0,.3); }
+  .guest.no  { border-color: #3a4046; background: #1c2025; }
   .guest-no {
     width: 38px; height: 38px; flex: 0 0 38px; border-radius: 12px;
-    background: #fbeed3; display: flex; align-items: center; justify-content: center;
+    background: rgba(200,161,90,.12); display: flex; align-items: center; justify-content: center;
     font-size: 20px; line-height: 1;
   }
-  .guest.no .guest-no { background: #ece5df; }
+  .guest.no .guest-no { background: #262b31; }
   .guest-main { flex: 1; min-width: 0; }
   .guest-name { font-size: 15px; font-weight: 600; word-break: break-all; }
   .guest-status { font-family: "Noto Sans SC", sans-serif; font-size: 11px; color: var(--muted); letter-spacing: .05em; margin-top: 2px; }
-  .guest.yes .guest-status { color: var(--green); font-weight: 600; }
-  .guest.no  .guest-status { color: var(--gray); }
-  .guest-empty { text-align: center; color: var(--muted); font-family: "Noto Sans SC", sans-serif; font-size: 13px; padding: 14px 0; }
+  .guest.yes .guest-status { color: var(--teal); font-weight: 600; }
+  .guest.no  .guest-status { color: var(--no); }
+  .guest-empty { text-align: center; color: var(--muted); font-family: "Noto Sans SC", sans-serif; font-size: 13px; padding: 16px 0; }
 
-  .rsvp-box { margin-top: 26px; background: #fff; border: 1.5px dashed rgba(192,57,43,.35); border-radius: 18px; padding: 20px 18px; }
-  .rsvp-title { font-size: 15px; font-weight: 700; margin-bottom: 12px; letter-spacing: .1em; }
+  .rsvp-box { margin-top: 26px; background: var(--card); border: 1.5px dashed var(--line); border-radius: 18px; padding: 20px 18px; }
+  .rsvp-title { font-size: 15px; font-weight: 700; margin-bottom: 12px; letter-spacing: .1em; color: var(--ink); }
   .nick-row { display: flex; gap: 10px; margin-bottom: 14px; }
   .nick-input {
-    flex: 1; border: 1.5px solid #e8d9c2; border-radius: 12px; padding: 12px 14px;
-    font-family: "Noto Sans SC", sans-serif; font-size: 15px; background: #fdf9f1; color: var(--ink);
+    flex: 1; border: 1.5px solid #3a4046; border-radius: 12px; padding: 12px 14px;
+    font-family: "Noto Sans SC", sans-serif; font-size: 15px; background: var(--card-2); color: var(--ink);
     outline: none; transition: border .2s ease;
   }
   .nick-input:focus { border-color: var(--gold); }
-  .nick-input::placeholder { color: #bba892; }
+  .nick-input::placeholder { color: #6d747b; }
 
   .btn-row { display: flex; gap: 12px; }
   .btn {
@@ -131,27 +132,27 @@
     font-family: "Noto Sans SC", sans-serif; font-size: 15px; font-weight: 700;
     letter-spacing: .12em; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease, opacity .2s;
   }
-  .btn-yes { color: #fff; background: linear-gradient(135deg, var(--red), var(--red-deep)); box-shadow: 0 10px 22px rgba(192,57,43,.35); }
-  .btn-no  { color: var(--gray); background: #f0ebe5; border: 1.5px solid #ddd2c7; box-shadow: none; }
+  .btn-yes { color: #1a1712; background: linear-gradient(135deg, var(--gold-light), var(--gold)); box-shadow: 0 10px 22px rgba(200,161,90,.28); }
+  .btn-no  { color: var(--no); background: #1c2025; border: 1.5px solid #3a4046; box-shadow: none; }
   .btn:hover { transform: translateY(-2px); }
   .btn:disabled { opacity: .55; cursor: default; transform: none; }
 
   .closing { margin-top: 26px; text-align: center; font-size: 15px; line-height: 2; }
-  .closing .wish { color: var(--red); font-weight: 700; letter-spacing: .12em; }
+  .closing .wish { color: var(--gold-light); font-weight: 700; letter-spacing: .12em; }
   .signer { margin-top: 10px; font-family: "Noto Sans SC", sans-serif; font-size: 13px; color: var(--muted); letter-spacing: .08em; }
 
   .note { margin-top: 14px; text-align: center; font-family: "Noto Sans SC", sans-serif; font-size: 12px; color: var(--muted); letter-spacing: .06em; line-height: 1.7; }
 
   .toast {
     position: fixed; left: 50%; bottom: 44px; transform: translateX(-50%) translateY(20px);
-    background: rgba(44,38,32,.95); color: #fff; padding: 12px 22px; border-radius: 14px;
+    background: rgba(20,23,27,.96); color: var(--ink); padding: 12px 22px; border-radius: 14px;
     font-family: "Noto Sans SC", sans-serif; font-size: 14px; letter-spacing: .08em;
     opacity: 0; pointer-events: none; transition: all .3s ease; z-index: 60;
-    box-shadow: 0 10px 30px rgba(0,0,0,.3); max-width: 82%; text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,.4); max-width: 82%; text-align: center;
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-  .inner-border { position: absolute; inset: 10px; border: 1px solid rgba(232,185,92,.4); border-radius: 18px; pointer-events: none; }
+  .inner-border { position: absolute; inset: 10px; border: 1px solid var(--line); border-radius: 14px; pointer-events: none; }
 </style>
 </head>
 <body>
@@ -169,13 +170,11 @@
   </header>
 
   <section class="body">
-    <div class="greeting">致 各 位 好 友</div>
-
     <div class="lines">
-      <div class="line">💖 良辰已定，吉日待访 💖</div>
-      <div class="line">💗 四区车队，遂邀诚友 💗</div>
-      <div class="line">❤️‍🔥 明日方舟，激情漏怪 ❤️‍🔥</div>
-      <div class="line">🔶 喜相逢佳期已定，诚邀您一起<span class="hl">卫成协议</span> 💕</div>
+      <div class="line">💖 良辰已定，吉日待访</div>
+      <div class="line">💗 四区车队，单邀知己</div>
+      <div class="line">❤️‍🔥 明日方舟，激情漏怪</div>
+      <div class="line">🔶 佳期已定，诚邀你一起<span class="hl">卫成协议</span> 💕</div>
     </div>
 
     <div class="info">
@@ -190,22 +189,22 @@
         <div class="info-icon">🏠</div>
         <div>
           <div class="info-label">SERVER · 服务器</div>
-          <div class="info-value">明日方舟官服 · 四区车队</div>
+          <div class="info-value">明日方舟官服 · 四区</div>
         </div>
       </div>
       <div class="info-row">
-        <div class="info-icon">🔥</div>
+        <div class="info-icon">🎯</div>
         <div>
-          <div class="info-label">TEAM · 车队</div>
-          <div class="info-value">组队开黑 · 不见不散</div>
+          <div class="info-label">SEAT · 席位</div>
+          <div class="info-value">仅此一席，专邀于你</div>
         </div>
       </div>
     </div>
 
     <div class="roster">
       <div class="roster-head">
-        <div class="roster-title">上车名单</div>
-        <div class="roster-count" id="countText">已上车 0 人</div>
+        <div class="roster-title">回应席位</div>
+        <div class="roster-count" id="countText">待回应</div>
       </div>
       <div class="guest-list" id="guestList"></div>
     </div>
@@ -226,7 +225,7 @@
       <div class="signer">邀请人：正版七绝</div>
     </div>
 
-    <div class="note">名单已云端共享，打开本帖即可看到彼此回应。</div>
+    <div class="note">名单已云端共享，打开本帖即可看到回应。</div>
   </section>
 </main>
 
@@ -245,7 +244,7 @@
 
   var records = [];
   var busy = false;
-  var ICONS = ["🛡️", "⚔️", "🎯", "💎", "🔥", "📱"];
+  var ICON = "🛡️";
 
   var list = document.getElementById("guestList");
   var countText = document.getElementById("countText");
@@ -259,40 +258,38 @@
 
   function render() {
     list.innerHTML = "";
-    var yes = 0;
-    if (records.length === 0) {
+    var g = records[0] || null;
+    if (!g) {
       var empty = document.createElement("div");
       empty.className = "guest-empty";
-      empty.textContent = "还没有人回应，来做第一个上车的人～";
+      empty.textContent = "静候你的回应";
       list.appendChild(empty);
+      countText.textContent = "待回应";
     } else {
-      records.forEach(function (g, i) {
-        var card = document.createElement("div");
-        card.className = "guest " + g.status;
+      var card = document.createElement("div");
+      card.className = "guest " + g.status;
 
-        var icon = document.createElement("div");
-        icon.className = "guest-no";
-        icon.textContent = ICONS[i % ICONS.length];
+      var icon = document.createElement("div");
+      icon.className = "guest-no";
+      icon.textContent = ICON;
 
-        var main = document.createElement("div");
-        main.className = "guest-main";
-        var name = document.createElement("div");
-        name.className = "guest-name";
-        name.textContent = g.nick;
-        var status = document.createElement("div");
-        status.className = "guest-status";
-        if (g.status === "yes") { status.textContent = "✅ 已上车"; yes++; }
-        else status.textContent = "🙅 暂不上车";
-        main.appendChild(name); main.appendChild(status);
+      var main = document.createElement("div");
+      main.className = "guest-main";
+      var name = document.createElement("div");
+      name.className = "guest-name";
+      name.textContent = g.nick;
+      var status = document.createElement("div");
+      status.className = "guest-status";
+      if (g.status === "yes") { status.textContent = "✅ 已上车"; countText.textContent = "已上车"; }
+      else { status.textContent = "🙅 暂不上车"; countText.textContent = "已缺席"; }
+      main.appendChild(name); main.appendChild(status);
 
-        card.appendChild(icon); card.appendChild(main);
-        list.appendChild(card);
-      });
+      card.appendChild(icon); card.appendChild(main);
+      list.appendChild(card);
     }
-    countText.textContent = "已上车 " + yes + " 人";
 
     var myNick = getMe();
-    var already = myNick && records.some(function (g) { return g.nick === myNick; });
+    var already = myNick && records.some(function (x) { return x.nick === myNick; });
     if (already) {
       btnYes.disabled = btnNo.disabled = true;
       nickInput.disabled = true;
@@ -317,7 +314,7 @@
   }
 
   async function loadCloud() {
-    var r = await fetch(CLOUD.url + "/rest/v1/" + CLOUD.table + "?select=nick,status,created_at&order=created_at.asc", {
+    var r = await fetch(CLOUD.url + "/rest/v1/" + CLOUD.table + "?select=nick,status,created_at&order=created_at.asc&limit=1", {
       headers: cloudHeaders()
     });
     if (!r.ok) throw new Error("load HTTP " + r.status);
@@ -340,7 +337,7 @@
   async function respond(status) {
     var nick = nickInput.value.trim();
     if (!nick) { showToast("请先留下昵称代号"); nickInput.focus(); return; }
-    if (records.some(function (g) { return g.nick === nick; })) { showToast("这个昵称已经有人用啦"); return; }
+    if (records.some(function (x) { return x.nick === nick; })) { showToast("这个昵称已经有人用啦"); return; }
 
     busy = true; render();
     try {
@@ -375,7 +372,7 @@
   function resize() { W = canvas.width = innerWidth; H = canvas.height = innerHeight; }
   resize(); addEventListener("resize", resize);
 
-  var COLORS = ["#ffd76a", "#ff6b57", "#ffe9a8", "#e8b95c", "#ff9a76", "#fff3d0"];
+  var COLORS = ["#e8cd8f", "#c8a15a", "#4fb3a3", "#fff3d0", "#8fd8cc", "#d9b878"];
   function explode(x, y) {
     var count = 60 + Math.floor(Math.random() * 30);
     var base = COLORS[Math.floor(Math.random() * COLORS.length)];
